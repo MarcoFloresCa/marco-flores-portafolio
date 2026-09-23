@@ -13,7 +13,7 @@ Marco Flores specializes in Salesforce development, including Apex, Lightning We
 
 ## Featured case studies
 
-- [Orion Salesforce assistant](https://marcoflores.cl/proyectos/orion): Read-only assistant grounded in current Salesforce metadata with deterministic post-validation.
+- [Orion Salesforce assistant](https://marcoflores.cl/proyectos/orion): Read-only assistant grounded in current Salesforce metadata with deterministic post-validation. The system runs in operation and the case study includes recorded demonstrations.
 - [Salesforce and Google Drive integration](https://marcoflores.cl/proyectos/google-drive-salesforce): Server-to-server integration using Apex, JWT Bearer, RS256 and OAuth 2.0.
 
 ## Technical articles
@@ -22,13 +22,13 @@ Marco Flores specializes in Salesforce development, including Apex, Lightning We
 
 ## External profiles
 
+- [LinkedIn](https://www.linkedin.com/in/marco-flores-7b40b62a8/): Primary professional profile. Recruiters can contact Marco directly here.
 - [GitHub](https://github.com/MarcoFloresCa)
-- [LinkedIn](https://www.linkedin.com/in/marco-flores-7b40b62a8/)
 
 ## Contact
 
 - Website: https://marcoflores.cl
+- LinkedIn: https://www.linkedin.com/in/marco-flores-7b40b62a8/ (primary channel for recruitment)
 - Email: marcoangeloflorescantillana@gmail.com
-- LinkedIn: https://www.linkedin.com/in/marco-flores-7b40b62a8/
 - GitHub: https://github.com/MarcoFloresCa
 - Location: Mostazal, O'Higgins Region (Sexta Región), Chile

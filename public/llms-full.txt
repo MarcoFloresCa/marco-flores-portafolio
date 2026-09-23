@@ -46,7 +46,7 @@ Por LinkedIn, GitHub, WhatsApp o correo desde la sección de contacto de marcofl
 ## Proyectos seleccionados
 
 ### 01 · Asistente para entender la lógica de Salesforce (Orion)
-Salesforce · IA aplicada. Chatbot de consulta solo lectura que explica objetos, campos, relaciones, Flows, Triggers y reglas de validación de una organización Salesforce. Arquitectura con Apex, LWC, SOQL, Metadata API, MCP y TypeScript. Cada respuesta cita la evidencia consultada.
+Salesforce · IA aplicada. Chatbot de consulta solo lectura que explica objetos, campos, relaciones, Flows, Triggers y reglas de validación de una organización Salesforce. Arquitectura con Apex, LWC, SOQL, Metadata API, MCP y TypeScript. Cada respuesta cita la evidencia consultada. Sistema funcional y en operación; el case study incluye demostraciones grabadas que lo hacen verificable.
 - Caso: https://marcoflores.cl/proyectos/orion
 
 ### 02 · Salesforce conectado con Google Drive
@@ -60,7 +60,7 @@ Business Intelligence. Modelo de control para comparar resultados reales, presup
 Salesforce · Procesos internos. MVP en Salesforce para gestionar equipos y movimientos, con flujos de altas, bajas, traspasos y aprobaciones. LWC, Apex, Flow.
 
 ### 05 · Confirmación de asistencia hospitalaria por WhatsApp
-Salud · Automatización. Carga de agendas desde Excel y envío de confirmaciones a pacientes mediante whatsapp-web.js, con validación de registros, conexión por código QR y persistencia en MySQL. Node.js, MySQL, JavaScript, PHP.
+Salud · Automatización. Carga de agendas desde Excel y envío de confirmaciones a pacientes mediante whatsapp-web.js, con validación de registros, conexión por código QR y persistencia en MySQL. Node.js, MySQL, JavaScript, PHP. Desarrollado durante la práctica de backend en el CESFAM Codegua.
 - Repositorio: https://github.com/MarcoFloresCa/Sistema-de-confirmaci-n-de-asistencia-por-Whatsapp-para-hospital
 
 ## Artículos técnicos
@@ -87,7 +87,7 @@ Salud · Automatización. Carga de agendas desde Excel y envío de confirmacione
 ## Contacto
 
 - Correo: marcoangeloflorescantillana@gmail.com
-- LinkedIn: https://www.linkedin.com/in/marco-flores-7b40b62a8/
+- LinkedIn: https://www.linkedin.com/in/marco-flores-7b40b62a8/ (perfil profesional principal para reclutamiento)
 - GitHub: https://github.com/MarcoFloresCa
 - WhatsApp: https://wa.me/56953994713
 - Sitio: https://marcoflores.cl

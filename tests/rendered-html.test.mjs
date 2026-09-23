@@ -70,12 +70,15 @@ test("renders the portfolio with security headers and SEO metadata", async () =>
   assert.match(html, /href="\/marco-flores-cv\.pdf"[^>]*download="CV Marco Flores\.pdf"/i);
 assert.match(html, /whatsapp-web\.js/i);
   assert.match(html, /Sistema-de-confirmaci-n-de-asistencia-por-Whatsapp-para-hospital/i);
+  assert.match(html, /práctica de backend en el CESFAM Codegua/i);
   assert.match(html, />React<\/li>/i);
   assert.match(html, />Bruno<\/li>/i);
   assert.match(html, />Hardis<\/li>/i);
   assert.match(html, /\/proyectos\/orion/i);
   assert.match(html, /\/proyectos\/google-drive-salesforce/i);
   assert.match(html, /href="\/salesforce"/i);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/marco-flores-7b40b62a8\/"[^>]*rel="noreferrer">LinkedIn/i);
+  assert.match(html, /demostraciones grabadas en el case study/i);
   assert.match(html, /LinkedIn · Marco Flores/i);
   assert.match(html, />Ver case study/i);
   assert.match(html, /"@type":"FAQPage"/i);

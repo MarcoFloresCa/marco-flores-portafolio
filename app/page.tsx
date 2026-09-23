@@ -12,7 +12,7 @@ const projects = [
       "Arquitectura de un chatbot de consulta (sin capacidad de modificación) capaz de explicar objetos, campos, relaciones, Flows, Triggers y reglas de validación de una organización Salesforce.",
     tags: ["Apex", "LWC", "SOQL", "Metadata API", "MCP", "TypeScript"],
     impact:
-      "Cada respuesta cita la evidencia consultada (objeto, campo, Flow, Trigger o regla de validación), reduciendo el tiempo de rastreo manual dentro de la organización.",
+      "Cada respuesta cita la evidencia consultada (objeto, campo, Flow, Trigger o regla de validación), reduciendo el tiempo de rastreo manual dentro de la organización. Sistema funcional y en operación, con demostraciones grabadas en el case study.",
     link: null,
     caseStudy: "/proyectos/orion",
   },
@@ -59,7 +59,7 @@ const projects = [
     type: "Salud · Automatización",
     title: "Confirmación de asistencia hospitalaria por WhatsApp",
     description:
-      "Sistema para cargar agendas desde Excel y enviar confirmaciones de asistencia a pacientes mediante whatsapp-web.js, con validación de registros, conexión por código QR y persistencia en MySQL.",
+      "Sistema para cargar agendas desde Excel y enviar confirmaciones de asistencia a pacientes mediante whatsapp-web.js, con validación de registros, conexión por código QR y persistencia en MySQL. Desarrollado durante mi práctica de backend en el CESFAM Codegua.",
     tags: ["Node.js", "whatsapp-web.js", "MySQL", "JavaScript", "PHP"],
     link: "https://github.com/MarcoFloresCa/Sistema-de-confirmaci-n-de-asistencia-por-Whatsapp-para-hospital",
   },
@@ -324,6 +324,7 @@ export default function Home() {
             <a className="button button-primary" href="/salesforce">Experiencia Salesforce <ArrowIcon /></a>
             <a className="button button-ghost" href="/proyectos">Ver proyectos <ArrowIcon /></a>
             <a className="button button-ghost" href="https://github.com/MarcoFloresCa" target="_blank" rel="noreferrer">GitHub <ExternalIcon /></a>
+            <a className="button button-ghost" href="https://www.linkedin.com/in/marco-flores-7b40b62a8/" target="_blank" rel="noreferrer">LinkedIn <ExternalIcon /></a>
           </div>
         </div>
 
