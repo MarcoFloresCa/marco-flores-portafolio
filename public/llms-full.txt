@@ -53,13 +53,23 @@ Salesforce · IA aplicada. Chatbot de consulta solo lectura que explica objetos,
 Integración · Automatización. Integración server-to-server con Service Account y JWT Bearer Flow para crear y organizar carpetas desde Salesforce, cuidando permisos, propiedad y trazabilidad documental. Apex, JWT/RS256, Google Drive API, OAuth 2.0.
 - Caso: https://marcoflores.cl/proyectos/google-drive-salesforce
 
-### 03 · Seguimiento comercial en Qlik Sense
+### 03 · Nexo Documental: del expediente al informe legal
+Salesforce · Gestión legal. Solución para coordinar órdenes de trabajo desde la solicitud y sus antecedentes hasta la revisión y el informe oficial. Reúne repositorio documental por entidad, reutilización y versiones, checklist según el encargo, formularios compartidos, reparos e historial, roles y seguimiento de SLA en horas hábiles.
+
+Cinco tipos de estudio: Informe Legal, Actualización de Informe Legal, Estudio de Títulos (propiedad y derechos de agua), Delegación de Poderes y Redacción de Hipoteca. Los perfiles de Comercial, revisión/validación, abogado interno o externo y administración tienen responsabilidades y vistas específicas. La evaluación de firmantes propone un resultado que requiere la confirmación y el fundamento del abogado.
+
+El dashboard muestra OT abiertas, SLA vencido, reparos e informes por vencer, con distribución del trabajo y filtros para llegar al detalle. El caso incluye capturas con expedientes ficticios y un video de 47 segundos: la vista previa junto al formulario se actualiza después de guardar mediante Lightning Message Service y refreshApex.
+
+Versión de demostración adaptada de un proyecto de gestión legal, con nombre y datos ficticios en una org de desarrollo. Archivado en Salesforce Files y PDF nativo; integraciones externas y notificaciones desactivadas. Se describe la participación de Marco en desarrollo y adaptación, sin atribuir la aplicación completa como una creación independiente ni afirmar métricas de producción.
+- Caso: https://marcoflores.cl/proyectos/nexo-documental
+
+### 04 · Seguimiento comercial en Qlik Sense
 Business Intelligence. Modelo de control para comparar resultados reales, presupuesto y forecast por campaña, mes, ejecutivo, zona y grupo, con datos contables y maestros leídos de SAP en modo solo lectura.
 
-### 04 · Inventario y trazabilidad de activos TI
+### 05 · Inventario y trazabilidad de activos TI
 Salesforce · Procesos internos. MVP en Salesforce para gestionar equipos y movimientos, con flujos de altas, bajas, traspasos y aprobaciones. LWC, Apex, Flow.
 
-### 05 · Confirmación de asistencia hospitalaria por WhatsApp
+### 06 · Confirmación de asistencia hospitalaria por WhatsApp
 Salud · Automatización. Carga de agendas desde Excel y envío de confirmaciones a pacientes mediante whatsapp-web.js, con validación de registros, conexión por código QR y persistencia en MySQL. Node.js, MySQL, JavaScript, PHP. Desarrollado durante la práctica de backend en el CESFAM Codegua.
 - Repositorio: https://github.com/MarcoFloresCa/Sistema-de-confirmaci-n-de-asistencia-por-Whatsapp-para-hospital
 
@@ -73,6 +83,8 @@ Salud · Automatización. Carga de agendas desde Excel y envío de confirmacione
 - Salesforce SOQL and SOSL Reference: https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm
 - Salesforce Metadata API: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_intro.htm
 - Salesforce OAuth 2.0 JWT Bearer Flow: https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm
+- Salesforce Lightning Message Service: https://developer.salesforce.com/docs/platform/lwc/guide/use-message-channel.html
+- Salesforce Client-Side Caching of Apex Method Results (refreshApex): https://developer.salesforce.com/docs/platform/lwc/guide/apex-result-caching.html
 - Salesforce HTTP (Outbound Callout): https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_restful_http.htm
 - Salesforce Named Credentials: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_named_credentials.htm
 - Salesforce HttpCalloutMock: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_interface_System_HttpCalloutMock.htm

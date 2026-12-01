@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://marcoflores.cl/proyectos",
-      lastModified: new Date("2026-09-13"),
+      lastModified: new Date("2026-12-01"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -29,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: "https://marcoflores.cl/proyectos/google-drive-salesforce",
       lastModified: new Date("2026-09-13"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: "https://marcoflores.cl/proyectos/nexo-documental",
+      lastModified: new Date("2026-12-01"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

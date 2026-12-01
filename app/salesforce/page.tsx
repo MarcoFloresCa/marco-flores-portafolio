@@ -32,6 +32,12 @@ const evidence = [
     href: "/proyectos/google-drive-salesforce",
   },
   {
+    type: "Salesforce · Gestión legal",
+    title: "Nexo Documental: gestión de expedientes legales",
+    text: "Repositorio documental, formularios por tipo de estudio, responsabilidades por rol y seguimiento de SLA, con dashboard, capturas y una demostración grabada.",
+    href: "/proyectos/nexo-documental",
+  },
+  {
     type: "Apex · Práctica técnica",
     title: "Cómo organizar integraciones REST desde Apex",
     text: "Guía sobre autenticación, transporte, DTOs, errores observables, límites y pruebas de callouts.",

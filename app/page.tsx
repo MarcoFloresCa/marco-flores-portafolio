@@ -32,6 +32,20 @@ const projects = [
   },
   {
     index: "03",
+    icon: "/icons/projects/doc-preview.svg",
+    overlayIcon: null,
+    type: "Salesforce · Gestión legal",
+    title: "Nexo Documental: del expediente al informe legal",
+    description:
+      "Gestión de estudios legales en Salesforce: repositorio documental reutilizable, formularios por tipo de encargo, trabajo por roles y seguimiento de plazos. Del antecedente al informe oficial, con responsables e historial.",
+    tags: ["Apex", "LWC", "Gestión documental", "Roles y SLA", "PDF"],
+    impact:
+      "El equipo puede ver qué falta, quién tiene el encargo y qué informe se está revisando. El caso muestra el dashboard, cinco tipos de estudio y una demostración grabada con datos ficticios.",
+    link: null,
+    caseStudy: "/proyectos/nexo-documental",
+  },
+  {
+    index: "04",
     icon: "/icons/brands/qlik.svg",
     overlayIcon: null,
     type: "Business Intelligence",
@@ -42,7 +56,7 @@ const projects = [
     link: null,
   },
   {
-    index: "04",
+    index: "05",
     icon: "/icons/projects/asset-trace.svg",
     overlayIcon: null,
     type: "Salesforce · Procesos internos",
@@ -53,7 +67,7 @@ const projects = [
     link: null,
   },
   {
-    index: "05",
+    index: "06",
     icon: "/icons/brands/whatsapp.svg",
     overlayIcon: "/icons/projects/bot-assistant.svg",
     type: "Salud · Automatización",
@@ -117,7 +131,7 @@ const quickFacts = [
   { label: "Ubicación", value: "Mostazal, Región de O'Higgins (Sexta Región), Chile" },
   { label: "Trabajo actual", value: "Analista TI en Banagro, financiamiento agrícola chileno de Empresas Sutil" },
   { label: "Ingeniería", value: "Ingeniería de Ejecución en Informática · AIEP" },
-  { label: "Proyectos", value: "5 proyectos seleccionados publicados" },
+  { label: "Proyectos", value: "6 proyectos seleccionados publicados" },
   { label: "Stack principal", items: ["Apex", "LWC", "SOQL", "Flow", "IA aplicada", "Qlik Sense"] },
 ];
 

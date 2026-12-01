@@ -76,6 +76,9 @@ assert.match(html, /whatsapp-web\.js/i);
   assert.match(html, />Hardis<\/li>/i);
   assert.match(html, /\/proyectos\/orion/i);
   assert.match(html, /\/proyectos\/google-drive-salesforce/i);
+  assert.match(html, /href="\/proyectos\/nexo-documental"/i);
+  assert.match(html, /icons\/projects\/doc-preview\.svg/i);
+  assert.match(html, /6 proyectos seleccionados publicados/i);
   assert.match(html, /href="\/salesforce"/i);
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/marco-flores-7b40b62a8\/"[^>]*rel="noreferrer">LinkedIn/i);
   assert.match(html, /demostraciones grabadas en el case study/i);
@@ -135,12 +138,152 @@ assert.match(html, />LWC<\/li>/i);
   });
 });
 
+test("renders the Nexo Documental solution with roles, studies, screenshots and its demo", async () => {
+  const worker = await loadWorker();
+
+  const response = await worker.fetch(
+    new Request("http://localhost/proyectos/nexo-documental", {
+      headers: { accept: "text/html" },
+    }),
+    env,
+    ctx,
+  );
+
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>[^<]*Nexo Documental[^<]*<\/title>/i);
+  assert.match(html, /<h1>El estudio legal, de principio a fin<\/h1>/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/marcoflores\.cl\/proyectos\/nexo-documental"/i);
+  assert.match(html, /"@type":"BreadcrumbList"/i);
+  assert.match(html, /"@type":"TechArticle"/i);
+  assert.match(html, /"@type":"VideoObject"/i);
+  assert.equal((html.match(/<video /gi) ?? []).length, 1);
+  assert.match(html, /preload="metadata"/i);
+  assert.match(html, /poster="\/videos\/nexo-documental-poster\.jpg"/i);
+  assert.match(html, /src="\/videos\/nexo-documental-formulario-informe\.mp4"/i);
+  assert.match(html, /Lightning Message Service/i);
+  assert.match(html, /datos ficticios/i);
+  assert.match(html, /Repositorio documental por entidad/i);
+  assert.match(html, /Estudio de Títulos/i);
+  assert.match(html, /Derechos de agua/i);
+  assert.match(html, /Delegación de Poderes/i);
+  assert.match(html, /Redacción de Hipoteca/i);
+  assert.match(html, /Abogado interno o externo/i);
+  assert.match(html, /id="roles"/i);
+  assert.match(html, /id="tipos-de-estudio"/i);
+  assert.match(html, /src="\/images\/nexo-documental\/panel-general\.jpg"/i);
+  assert.match(html, /src="\/images\/nexo-documental\/formulario-informe\.jpg"/i);
+  assert.match(html, /integraciones externas y las\s+notificaciones están desactivadas/i);
+  assert.match(html, /no el desarrollo completo de la aplicación como una creación independiente/i);
+  assert.match(html, /Referencias técnicas de la demostración/i);
+  assert.match(html, /lwc\/guide\/use-message-channel\.html/i);
+});
+
+test("serves video byte ranges with 206 so Safari on iOS can play them", async () => {
+  const worker = await loadWorker();
+  const bytes = Uint8Array.from({ length: 1000 }, (_, i) => i % 256);
+  const assetRequests = [];
+  const videoEnv = {
+    ASSETS: {
+      fetch: async (input) => {
+        const request = new Request(input);
+        assetRequests.push(request);
+        // El archivo llega en trozos de 100 bytes para probar cortes entre fragmentos.
+        const body = new ReadableStream({
+          start(controller) {
+            for (let i = 0; i < 10; i += 1) controller.enqueue(bytes.slice(i * 100, (i + 1) * 100));
+            controller.close();
+          },
+        });
+        return new Response(request.method === "HEAD" ? null : body, {
+          status: 200,
+          headers: { "content-type": "video/mp4", "content-length": "1000", etag: '"v1"' },
+        });
+      },
+    },
+  };
+  const get = (headers = {}, method = "GET") =>
+    worker.fetch(new Request("http://localhost/videos/demo.mp4", { method, headers }), videoEnv, ctx);
+  const expectRange = async (range, start, end) => {
+    const response = await get({ range });
+    assert.equal(response.status, 206, range);
+    assert.equal(response.headers.get("content-range"), `bytes ${start}-${end}/1000`, range);
+    assert.equal(response.headers.get("content-length"), String(end - start + 1), range);
+    assert.equal(response.headers.get("accept-ranges"), "bytes", range);
+    assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes.slice(start, end + 1), range);
+  };
+
+  const full = await get();
+  assert.equal(full.status, 200);
+  assert.equal(full.headers.get("accept-ranges"), "bytes");
+  assert.equal(full.headers.get("x-content-type-options"), "nosniff");
+  assert.equal((await full.arrayBuffer()).byteLength, 1000);
+
+  await expectRange("bytes=0-1", 0, 1);
+  await expectRange("bytes=150-349", 150, 349);
+  await expectRange("bytes=900-", 900, 999);
+  await expectRange("bytes=-10", 990, 999);
+  await expectRange("bytes=0-5000", 0, 999);
+  assert.ok(assetRequests.every((request) => !request.headers.has("range")));
+
+  const unsatisfiable = await get({ range: "bytes=2000-" });
+  assert.equal(unsatisfiable.status, 416);
+  assert.equal(unsatisfiable.headers.get("content-range"), "bytes */1000");
+
+  const staleIfRange = await get({ range: "bytes=0-9", "if-range": '"v0"' });
+  assert.equal(staleIfRange.status, 200);
+  assert.equal((await staleIfRange.arrayBuffer()).byteLength, 1000);
+
+  const head = await get({ range: "bytes=10-19" }, "HEAD");
+  assert.equal(head.status, 206);
+  assert.equal(head.headers.get("content-range"), "bytes 10-19/1000");
+});
+
+test("serves video ranges when the assets binding omits Content-Length, as in production", async () => {
+  const worker = await loadWorker();
+  const bytes = Uint8Array.from({ length: 1000 }, (_, i) => (i * 7) % 256);
+  const noLengthEnv = {
+    ASSETS: {
+      fetch: async (input) => {
+        const request = new Request(input);
+        const body = new ReadableStream({
+          start(controller) {
+            for (let i = 0; i < 10; i += 1) controller.enqueue(bytes.slice(i * 100, (i + 1) * 100));
+            controller.close();
+          },
+        });
+        return new Response(request.method === "HEAD" ? null : body, {
+          status: 200,
+          headers: { "content-type": "video/mp4", etag: '"v2"' },
+        });
+      },
+    },
+  };
+  const get = (range) =>
+    worker.fetch(new Request("http://localhost/videos/sin-largo.mp4", { headers: range ? { range } : {} }), noLengthEnv, ctx);
+
+  // La primera petición con rango mide el archivo; la segunda ya usa el tamaño guardado.
+  for (const [range, start, end] of [["bytes=0-1", 0, 1], ["bytes=250-749", 250, 749], ["bytes=-5", 995, 999]]) {
+    const response = await get(range);
+    assert.equal(response.status, 206, range);
+    assert.equal(response.headers.get("content-range"), `bytes ${start}-${end}/1000`, range);
+    assert.equal(response.headers.get("content-length"), String(end - start + 1), range);
+    assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes.slice(start, end + 1), range);
+  }
+
+  const full = await get();
+  assert.equal(full.status, 200);
+  assert.equal(full.headers.get("content-length"), "1000");
+  assert.equal((await full.arrayBuffer()).byteLength, 1000);
+});
+
 test("renders dedicated Salesforce and project pages", async () => {
   const worker = await loadWorker();
   const pages = [
     ["/salesforce", /Experiencia Salesforce de Marco Flores/i],
     ["/proyectos", /Proyectos Salesforce, integraciones y datos/i],
     ["/proyectos/google-drive-salesforce", /Google Drive conectado con Salesforce mediante JWT Bearer/i],
+    ["/proyectos/nexo-documental", /Del formulario al informe, sin cambiar de pantalla/i],
     ["/blog", /Salesforce explicado desde la implementación/i],
     ["/blog/integraciones-rest-desde-apex", /Cómo organizar integraciones REST desde Apex/i],
   ];
@@ -178,6 +321,7 @@ test("publishes extractable Salesforce answers and technical article schema", as
   assert.match(salesforceHtml, /Experiencia respaldada por casos técnicos/i);
   assert.match(salesforceHtml, /href="\/proyectos\/orion"/i);
   assert.match(salesforceHtml, /href="\/proyectos\/google-drive-salesforce"/i);
+  assert.match(salesforceHtml, /href="\/proyectos\/nexo-documental"/i);
   assert.match(salesforceHtml, /href="\/blog\/integraciones-rest-desde-apex"/i);
   assert.match(articleHtml, /"@type":"TechArticle"/i);
   assert.match(articleHtml, /HttpCalloutMock/i);
@@ -205,7 +349,7 @@ test("exposes robots.txt and sitemap.xml", async () => {
   const sitemapText = await sitemapResponse.text();
   assert.match(sitemapText, /<loc>https:\/\/marcoflores\.cl<\/loc>/i);
   assert.match(sitemapText, /<loc>https:\/\/marcoflores\.cl\/proyectos\/orion<\/loc>/i);
-["salesforce", "proyectos", "proyectos/google-drive-salesforce", "blog", "blog/integraciones-rest-desde-apex", "privacy"].forEach((path) => {
+["salesforce", "proyectos", "proyectos/google-drive-salesforce", "proyectos/nexo-documental", "blog", "blog/integraciones-rest-desde-apex", "privacy"].forEach((path) => {
     assert.match(sitemapText, new RegExp(`<loc>https:\\/\\/marcoflores\\.cl\\/${path.replaceAll("/", "\\/")}<\\/loc>`, "i"));
   });
 });
@@ -223,6 +367,7 @@ test("includes the downloadable public assets", async () => {
     "icons/projects/bot-assistant.svg",
     "icons/projects/drive-sync.svg",
     "icons/projects/asset-trace.svg",
+    "icons/projects/doc-preview.svg",
     "icons/systems/integration-nodes.svg",
     "icons/systems/code-automation.svg",
     "videos/motor-de-diagnostico.mp4",
@@ -232,6 +377,10 @@ test("includes the downloadable public assets", async () => {
     "videos/orion-knowledge.mp4",
     "videos/sla.mp4",
     "videos/paneles-de-gobierno.mp4",
+    "videos/nexo-documental-formulario-informe.mp4",
+    "videos/nexo-documental-poster.jpg",
+    "images/nexo-documental/panel-general.jpg",
+    "images/nexo-documental/formulario-informe.jpg",
   ];
 
   await Promise.all(assets.map((asset) => access(new URL(`../public/${asset}`, import.meta.url))));
