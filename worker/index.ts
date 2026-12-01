@@ -1,4 +1,5 @@
 import handler from "vinext/server/app-router-entry";
+import { serveVideo, VIDEO_PREFIX } from "./video-ranges";
 
 interface Env {
   ASSETS: Fetcher;
@@ -26,6 +27,10 @@ function withSecurityHeaders(response: Response): Response {
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname.startsWith(VIDEO_PREFIX) && (request.method === "GET" || request.method === "HEAD")) {
+      return withSecurityHeaders(await serveVideo(request, env.ASSETS));
+    }
     return withSecurityHeaders(await handler.fetch(request, env, ctx));
   },
 };
