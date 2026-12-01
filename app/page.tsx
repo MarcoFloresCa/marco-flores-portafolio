@@ -34,13 +34,13 @@ const projects = [
     index: "03",
     icon: "/icons/projects/doc-preview.svg",
     overlayIcon: null,
-    type: "Salesforce · LWC",
-    title: "Del formulario al informe en Nexo Documental",
+    type: "Salesforce · Gestión legal",
+    title: "Nexo Documental: del expediente al informe legal",
     description:
-      "Mejora de interacción en una aplicación Salesforce de informes legales: la vista previa del informe se abre junto al formulario y se actualiza sola después de cada guardado, sin recargar la página ni cambiar de pestaña.",
-    tags: ["LWC", "Lightning Message Service", "Apex", "UX"],
+      "Gestión de estudios legales en Salesforce: repositorio documental reutilizable, formularios por tipo de encargo, trabajo por roles y seguimiento de plazos. Del antecedente al informe oficial, con responsables e historial.",
+    tags: ["Apex", "LWC", "Gestión documental", "Roles y SLA", "PDF"],
     impact:
-      "El dato se escribe una vez y se comprueba al instante: formulario, vista previa y PDF borrador muestran el mismo valor. Demostración grabada con datos ficticios en el case study.",
+      "El equipo puede ver qué falta, quién tiene el encargo y qué informe se está revisando. El caso muestra el dashboard, cinco tipos de estudio y una demostración grabada con datos ficticios.",
     link: null,
     caseStudy: "/proyectos/nexo-documental",
   },

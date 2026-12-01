@@ -138,7 +138,7 @@ assert.match(html, />LWC<\/li>/i);
   });
 });
 
-test("renders the Nexo Documental case with its video and poster", async () => {
+test("renders the Nexo Documental solution with roles, studies, screenshots and its demo", async () => {
   const worker = await loadWorker();
 
   const response = await worker.fetch(
@@ -152,7 +152,7 @@ test("renders the Nexo Documental case with its video and poster", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<title>[^<]*Nexo Documental[^<]*<\/title>/i);
-  assert.match(html, /<h1>Del formulario al informe, sin cambiar de pantalla<\/h1>/i);
+  assert.match(html, /<h1>El estudio legal, de principio a fin<\/h1>/i);
   assert.match(html, /<link rel="canonical" href="https:\/\/marcoflores\.cl\/proyectos\/nexo-documental"/i);
   assert.match(html, /"@type":"BreadcrumbList"/i);
   assert.match(html, /"@type":"TechArticle"/i);
@@ -163,8 +163,19 @@ test("renders the Nexo Documental case with its video and poster", async () => {
   assert.match(html, /src="\/videos\/nexo-documental-formulario-informe\.mp4"/i);
   assert.match(html, /Lightning Message Service/i);
   assert.match(html, /datos ficticios/i);
-  assert.match(html, /no el desarrollo completo de la aplicación/i);
-  assert.match(html, /Fuentes y referencias/i);
+  assert.match(html, /Repositorio documental por entidad/i);
+  assert.match(html, /Estudio de Títulos/i);
+  assert.match(html, /Derechos de agua/i);
+  assert.match(html, /Delegación de Poderes/i);
+  assert.match(html, /Redacción de Hipoteca/i);
+  assert.match(html, /Abogado interno o externo/i);
+  assert.match(html, /id="roles"/i);
+  assert.match(html, /id="tipos-de-estudio"/i);
+  assert.match(html, /src="\/images\/nexo-documental\/panel-general\.jpg"/i);
+  assert.match(html, /src="\/images\/nexo-documental\/formulario-informe\.jpg"/i);
+  assert.match(html, /integraciones externas y las\s+notificaciones están desactivadas/i);
+  assert.match(html, /no el desarrollo completo de la aplicación como una creación independiente/i);
+  assert.match(html, /Referencias técnicas de la demostración/i);
   assert.match(html, /lwc\/guide\/use-message-channel\.html/i);
 });
 
@@ -368,6 +379,8 @@ test("includes the downloadable public assets", async () => {
     "videos/paneles-de-gobierno.mp4",
     "videos/nexo-documental-formulario-informe.mp4",
     "videos/nexo-documental-poster.jpg",
+    "images/nexo-documental/panel-general.jpg",
+    "images/nexo-documental/formulario-informe.jpg",
   ];
 
   await Promise.all(assets.map((asset) => access(new URL(`../public/${asset}`, import.meta.url))));

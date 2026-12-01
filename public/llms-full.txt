@@ -53,8 +53,14 @@ Salesforce · IA aplicada. Chatbot de consulta solo lectura que explica objetos,
 Integración · Automatización. Integración server-to-server con Service Account y JWT Bearer Flow para crear y organizar carpetas desde Salesforce, cuidando permisos, propiedad y trazabilidad documental. Apex, JWT/RS256, Google Drive API, OAuth 2.0.
 - Caso: https://marcoflores.cl/proyectos/google-drive-salesforce
 
-### 03 · Del formulario al informe en Nexo Documental
-Salesforce · LWC. Mejora de interacción en una aplicación Salesforce de informes legales: la vista previa del informe se abre junto al formulario y se actualiza sola después de cada guardado. El formulario publica cada guardado por Lightning Message Service y la vista previa vuelve a pedir los datos guardados con refreshApex, sin recargar la página. «Guardado» y «Vista previa actualizada» se informan por separado. Demostración grabada con datos ficticios; documenta la mejora, no el desarrollo completo de la aplicación.
+### 03 · Nexo Documental: del expediente al informe legal
+Salesforce · Gestión legal. Solución para coordinar órdenes de trabajo desde la solicitud y sus antecedentes hasta la revisión y el informe oficial. Reúne repositorio documental por entidad, reutilización y versiones, checklist según el encargo, formularios compartidos, reparos e historial, roles y seguimiento de SLA en horas hábiles.
+
+Cinco tipos de estudio: Informe Legal, Actualización de Informe Legal, Estudio de Títulos (propiedad y derechos de agua), Delegación de Poderes y Redacción de Hipoteca. Los perfiles de Comercial, revisión/validación, abogado interno o externo y administración tienen responsabilidades y vistas específicas. La evaluación de firmantes propone un resultado que requiere la confirmación y el fundamento del abogado.
+
+El dashboard muestra OT abiertas, SLA vencido, reparos e informes por vencer, con distribución del trabajo y filtros para llegar al detalle. El caso incluye capturas con expedientes ficticios y un video de 47 segundos: la vista previa junto al formulario se actualiza después de guardar mediante Lightning Message Service y refreshApex.
+
+Versión de demostración adaptada de un proyecto de gestión legal, con nombre y datos ficticios en una org de desarrollo. Archivado en Salesforce Files y PDF nativo; integraciones externas y notificaciones desactivadas. Se describe la participación de Marco en desarrollo y adaptación, sin atribuir la aplicación completa como una creación independiente ni afirmar métricas de producción.
 - Caso: https://marcoflores.cl/proyectos/nexo-documental
 
 ### 04 · Seguimiento comercial en Qlik Sense

@@ -30,12 +30,12 @@ const projectIndex = [
   },
   {
     number: "03",
-    type: "Salesforce · LWC",
-    title: "Nexo Documental: del formulario al informe",
-    text: "Vista previa del informe junto al formulario: cada guardado se publica por Lightning Message Service y el informe se actualiza sin recargar la página. Incluye una demostración grabada.",
-    tags: ["LWC", "Lightning Message Service", "Apex", "UX"],
+    type: "Salesforce · Gestión legal",
+    title: "Nexo Documental: del expediente al informe legal",
+    text: "Repositorio documental, estudios de títulos, informes de sociedad y poderes, formularios por encargo y trabajo por roles. Un dashboard permite seguir la carga, los reparos y los plazos hasta el informe oficial.",
+    tags: ["Apex", "LWC", "Gestión documental", "Roles y SLA"],
     href: "/proyectos/nexo-documental",
-    action: "Ver caso con video",
+    action: "Ver solución y demostración",
   },
   {
     number: "04",
