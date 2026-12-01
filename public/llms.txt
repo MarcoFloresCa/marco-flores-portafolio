@@ -15,6 +15,7 @@ Marco Flores specializes in Salesforce development, including Apex, Lightning We
 
 - [Orion Salesforce assistant](https://marcoflores.cl/proyectos/orion): Read-only assistant grounded in current Salesforce metadata with deterministic post-validation. The system runs in operation and the case study includes recorded demonstrations.
 - [Salesforce and Google Drive integration](https://marcoflores.cl/proyectos/google-drive-salesforce): Server-to-server integration using Apex, JWT Bearer, RS256 and OAuth 2.0.
+- [Nexo Documental: from form to report](https://marcoflores.cl/proyectos/nexo-documental): Report preview next to the form in a Salesforce app; each save is published over Lightning Message Service and the preview refreshes without reloading the page. Includes a recorded demonstration with fictitious data; it documents an interaction improvement, not the whole application.
 
 ## Technical articles
 

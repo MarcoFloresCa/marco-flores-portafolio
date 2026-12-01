@@ -32,6 +32,20 @@ const projects = [
   },
   {
     index: "03",
+    icon: "/icons/projects/doc-preview.svg",
+    overlayIcon: null,
+    type: "Salesforce · LWC",
+    title: "Del formulario al informe en Nexo Documental",
+    description:
+      "Mejora de interacción en una aplicación Salesforce de informes legales: la vista previa del informe se abre junto al formulario y se actualiza sola después de cada guardado, sin recargar la página ni cambiar de pestaña.",
+    tags: ["LWC", "Lightning Message Service", "Apex", "UX"],
+    impact:
+      "El dato se escribe una vez y se comprueba al instante: formulario, vista previa y PDF borrador muestran el mismo valor. Demostración grabada con datos ficticios en el case study.",
+    link: null,
+    caseStudy: "/proyectos/nexo-documental",
+  },
+  {
+    index: "04",
     icon: "/icons/brands/qlik.svg",
     overlayIcon: null,
     type: "Business Intelligence",
@@ -42,7 +56,7 @@ const projects = [
     link: null,
   },
   {
-    index: "04",
+    index: "05",
     icon: "/icons/projects/asset-trace.svg",
     overlayIcon: null,
     type: "Salesforce · Procesos internos",
@@ -53,7 +67,7 @@ const projects = [
     link: null,
   },
   {
-    index: "05",
+    index: "06",
     icon: "/icons/brands/whatsapp.svg",
     overlayIcon: "/icons/projects/bot-assistant.svg",
     type: "Salud · Automatización",
@@ -117,7 +131,7 @@ const quickFacts = [
   { label: "Ubicación", value: "Mostazal, Región de O'Higgins (Sexta Región), Chile" },
   { label: "Trabajo actual", value: "Analista TI en Banagro, financiamiento agrícola chileno de Empresas Sutil" },
   { label: "Ingeniería", value: "Ingeniería de Ejecución en Informática · AIEP" },
-  { label: "Proyectos", value: "5 proyectos seleccionados publicados" },
+  { label: "Proyectos", value: "6 proyectos seleccionados publicados" },
   { label: "Stack principal", items: ["Apex", "LWC", "SOQL", "Flow", "IA aplicada", "Qlik Sense"] },
 ];
 

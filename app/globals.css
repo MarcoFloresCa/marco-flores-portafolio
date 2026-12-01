@@ -268,7 +268,7 @@ footer nav a:hover { color:white; }
 .knowledge-grid article>span { color:var(--blue); font-family:var(--font-space); font-size:.68rem; font-weight:700; }
 .knowledge-grid h3 { margin:44px 0 10px; font-family:var(--font-space); font-size:1.15rem; font-weight:500; }
 .knowledge-grid p { margin:0; color:var(--muted); font-size:.86rem; line-height:1.7; }
-.evidence-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .evidence-grid>a { min-width:0; display:block; border:1px solid var(--line); background:rgba(255,255,255,.58); transition:transform .2s,background .2s,box-shadow .2s; }
 .evidence-grid>a:hover { transform:translateY(-4px); background:white; box-shadow:0 16px 34px rgba(7,26,47,.09); }
 .evidence-grid article { min-height:100%; padding:28px; display:flex; align-items:flex-start; flex-direction:column; }

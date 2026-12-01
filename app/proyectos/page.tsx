@@ -5,7 +5,7 @@ import { createPageMetadata } from "../../lib/metadata";
 export const metadata = createPageMetadata({
   title: "Proyectos Salesforce, integraciones y BI",
   description:
-    "Proyectos de Marco Flores en Salesforce, Apex, LWC, integraciones REST, Google Drive, inteligencia artificial, Qlik Sense y automatización.",
+    "Proyectos de Marco Flores en Salesforce, Apex, LWC, Lightning Message Service, integraciones REST, Google Drive, inteligencia artificial, Qlik Sense y automatización.",
   path: "/proyectos",
 });
 
@@ -30,20 +30,29 @@ const projectIndex = [
   },
   {
     number: "03",
+    type: "Salesforce · LWC",
+    title: "Nexo Documental: del formulario al informe",
+    text: "Vista previa del informe junto al formulario: cada guardado se publica por Lightning Message Service y el informe se actualiza sin recargar la página. Incluye una demostración grabada.",
+    tags: ["LWC", "Lightning Message Service", "Apex", "UX"],
+    href: "/proyectos/nexo-documental",
+    action: "Ver caso con video",
+  },
+  {
+    number: "04",
     type: "Business Intelligence",
     title: "Seguimiento comercial en Qlik Sense",
     text: "Modelo de control para comparar resultados, presupuesto y forecast usando datos contables y maestros consultados desde SAP.",
     tags: ["Qlik Sense", "SAP", "ETL", "QVD"],
   },
   {
-    number: "04",
+    number: "05",
     type: "Salesforce · Procesos internos",
     title: "Inventario y trazabilidad de activos TI",
     text: "MVP sobre Salesforce para administrar equipos, movimientos, altas, bajas, traspasos y aprobaciones.",
     tags: ["LWC", "Apex", "Flow", "Automatización"],
   },
   {
-    number: "05",
+    number: "06",
     type: "Salud · Automatización",
     title: "Confirmación hospitalaria por WhatsApp",
     text: "Carga de agendas y confirmaciones de asistencia con validación de registros, conexión QR y persistencia en MySQL.",
